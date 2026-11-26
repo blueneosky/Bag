@@ -3,11 +3,18 @@
 ## Déployement
 
 ### Setup access to modem device
+
 From your podman account
 ```bash
 sudo usermod -aG dialout $USER
 ```
-Then logout and login again !
+
+Logout from podman account and login again if any shell was started with this account !
+
+Login to your podman account with (for podman with systemd)
+```bash
+sudo machinectl shell podman-account@
+```
 
 ### Identify your modem device
 Should by an `/dev/ttyUSB0` or `/dev/ttyACM0` or something like that
