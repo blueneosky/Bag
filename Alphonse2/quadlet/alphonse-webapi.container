@@ -8,7 +8,7 @@ Network=alphonse.network
 PublishPort=127.0.0.1:6101:80
 Volume=%h/.local/share/alphonse/listener-user-pass.txt:/run/secrets/Alphonse__AlphonseListenerUserPass:ro
 Volume=%h/.local/share/alphonse/webapi-jwt-secret-key.txt:/run/secrets/Alphonse__JwtSecretKey:ro
-Volume=%h/.config/alphonse/Alphonse.db:/var/lib/alphonse/Alphonse.db
+Volume=%h/.config/alphonse:/var/lib/alphonse
 Environment=AllowedHosts=*
 Environment=Alphonse__ListenPort=80
 Environment=Alphonse__ListenOnAllInterfaces=true

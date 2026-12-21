@@ -46,7 +46,7 @@ services:
         type: env
         target: Alphonse__JwtSecretKey
     volumes:
-      - ~/.config/alphonse/Alphonse.db:/var/lib/alphonse/Alphonse.db
+      - ~/.config/alphonse:/var/lib/alphonse
     environment:
       AllowedHosts: "*"
       Alphonse__ListenPort: 80

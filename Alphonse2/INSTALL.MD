@@ -6,7 +6,9 @@
 
 From your podman account
 ```bash
-sudo usermod -aG dialout $USER
+sudo usermod -aG dialout $USER$
+# or from a sudoers
+sudo usermod -aG dialout <your_podman_account>
 ```
 
 Logout from podman account and login again if any shell was started with this account !
@@ -35,7 +37,8 @@ podman run --rm -it \
   localhost/alphonse-listener:latest
 ```
 
-If success (`podman run` will show the usage of the device), change `device` of `alphonse-listener` section in `compose.yaml`.
+If success (`podman run` will show the usage of the device), keep it for latter config.
+During dev, you can change `device` of `alphonse-listener` section in `compose.yaml`.
 You can use 'by-id' name for the left part and the real device name ('ttyXXX') for the right part. Don't remove `:rwm` at the end.
 
 
