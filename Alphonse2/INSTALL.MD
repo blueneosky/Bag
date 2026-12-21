@@ -16,6 +16,14 @@ Logout from podman account and login again if any shell was started with this ac
 Login to your podman account with (for podman with systemd)
 ```bash
 sudo machinectl shell podman-account@
+
+#controller que le gestionnaire est à jour avec le group ajouté
+id
+systemd-run --user --wait --pipe /usr/bin/id
+
+#si 'dialout' est absent de systemd-run, exécuter
+loginctl terminate-user "$USER"
+# ou reboot
 ```
 
 ### Identify your modem device
@@ -74,7 +82,7 @@ mkdir -p ~/.config/containers/systemd
 cp quadlet/*.container quadlet/*.network ~/.config/containers/systemd/
 
 # change the device id and name => AddDevice
-editor ~/.config/containers/systemd/quadlet/alphonse-listener.container
+editor ~/.config/containers/systemd/alphonse-listener.container
 
 systemctl --user daemon-reload
 systemctl --user start alphonse-webapi.service alphonse-listener.service
