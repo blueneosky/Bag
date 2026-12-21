@@ -11,7 +11,7 @@ public class PhoneNumber : IComparable<PhoneNumber>, IEquatable<PhoneNumber>
 
     public static bool TryParse(string value, out PhoneNumber result)
     {
-        if (value == "P")
+        if (value == "P" || value == "O")
         {
             // private / anonymous case
             result = new();
