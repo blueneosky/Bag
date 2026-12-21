@@ -1,0 +1,26 @@
+[Unit]
+Description=Alphonse Web API
+
+[Container]
+Image=localhost/alphonse-webapi:latest
+ContainerName=alphonse-webapi
+Network=alphonse.network
+PublishPort=127.0.0.1:6101:80
+Volume=%h/.local/share/alphonse/listener-user-pass.txt:/run/secrets/Alphonse__AlphonseListenerUserPass:ro
+Volume=%h/.local/share/alphonse/webapi-jwt-secret-key.txt:/run/secrets/Alphonse__JwtSecretKey:ro
+Volume=%h/.config/alphonse/Alphonse.db:/var/lib/alphonse/Alphonse.db
+Environment=AllowedHosts=*
+Environment=Alphonse__ListenPort=80
+Environment=Alphonse__ListenOnAllInterfaces=true
+Environment=Alphonse__DataDirPath=/var/lib/alphonse
+Environment=Alphonse__DbPath=./Alphonse.db
+Environment=Alphonse__FallbackAdminUserName=root
+Environment=Alphonse__FallbackAdminUserPass=root
+Environment=Alphonse__AlphonseListenerUserName=__alphonse__
+#Environment=Alphonse__ForceSwagger=true
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=Alphonse modem listener
+Wants=alphonse-webapi.service
+After=alphonse-webapi.service
+
+[Container]
+Image=localhost/alphonse-listener:latest
+ContainerName=alphonse-listener
+Network=alphonse.network
+Volume=%h/.local/share/alphonse/listener-user-pass.txt:/run/secrets/Alphonse__WebApiUserPass:ro
+AddDevice=/dev/serial/by-id/your_modem_id:/dev/ttyACM0:rwm
+GroupAdd=keep-groups
+Environment=Alphonse__WebApiBaseUri=http://alphonse-webapi:80/api
+Environment=Alphonse__WebApiUserName=__alphonse__
+
+[Service]
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

@@ -55,6 +55,36 @@ chmod 700 ~/.local/share/alphonse
 chmod 600 ~/.local/share/alphonse/*
 ```
 
+### Run with rootless Quadlet
+
+Build the images from the repository root:
+```bash
+podman build --jobs 3 --tag localhost/alphonse-listener:latest --file src/Alphonse.Listener/Dockerfile src/Alphonse.Listener
+podman build --jobs 3 --tag localhost/alphonse-webapi:latest --file src/Alphonse.WebApi/Dockerfile src/Alphonse.WebApi
+```
+
+Note: the Quadlets mount the secret files created above directly, read-only, under `/run/secrets`; you do not need to import them into Podman's secret store.
+
+Copy the Quadlet files into the rootless user's systemd directory. Before starting, update the modem path in `quadlet/alphonse-listener.container` to match the device found under `/dev/serial/by-id`.
+```bash
+mkdir -p ~/.config/containers/systemd
+cp quadlet/*.container quadlet/*.network ~/.config/containers/systemd/
+
+# change the device id and name => AddDevice
+editor ~/.config/containers/systemd/quadlet/alphonse-listener.container
+
+systemctl --user daemon-reload
+systemctl --user start alphonse-webapi.service alphonse-listener.service
+
+#checkout logs for any issues
+journalctl --user -u alphonse-webapi.service  # or alphonse-listener.service
+```
+
+Quadlet starts these services with the user's systemd manager. To have them start at boot without an interactive login, enable lingering for the user (if not already done):
+```bash
+sudo loginctl enable-linger "$USER"
+```
+
 
 ## Dev
 
